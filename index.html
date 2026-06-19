@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>3rd Monthsary 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Dancing Script', cursive;
+    background: radial-gradient(circle at top, #1a0b1d, #0b060d);
+    color: #fff;
+    overflow-x: hidden;
+}
+
+.heart {
+    position: absolute;
+    color: rgba(255,182,193,0.95);
+    text-shadow: 0 0 18px rgba(255,105,135,0.8);
+    animation: floatUp linear infinite;
+    z-index: 0;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(110vh) scale(0.8); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(-140px) scale(1.5); opacity: 0; }
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+    padding: 40px 20px;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 2;
+}
+
+.active { display: block; }
+
+.center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+    text-align: center;
+}
+
+h1 {
+    font-size: 2.6rem;
+    color: #ffd1dc;
+    text-shadow: 0 0 30px rgba(255,182,193,0.5);
+}
+
+button {
+    background: linear-gradient(135deg, #ff7aa2, #ffb3c6);
+    border: none;
+    padding: 12px 22px;
+    border-radius: 999px;
+    color: white;
+    font-size: 15px;
+    font-family: 'Dancing Script', cursive;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 10px 25px rgba(255,105,135,0.25);
+}
+
+button:hover { transform: translateY(-3px) scale(1.03); }
+button:active { transform: scale(0.98); }
+
+.card {
+    max-width: 650px;
+    margin: auto;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 25px;
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+    text-align: center;
+}
+
+.box {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 18px;
+    border-radius: 18px;
+    min-height: 120px;
+    outline: none;
+}
+
+.viewer img {
+    width: 100%;
+    max-width: 360px;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(255,182,193,0.15);
+}
+
+/* ✨ IMAGE ANIMATION */
+.fade-zoom {
+    animation: fadeZoom 0.5s ease;
+}
+
+@keyframes fadeZoom {
+    0% {
+        opacity: 0.3;
+        transform: scale(1.05);
+        filter: blur(2px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+}
+
+.fab {
+    position: fixed;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 10;
+}
+
+.fab button {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    font-size: 12px;
+}
+
+#settingsBtn {
+    position: fixed;
+    bottom: 15px;
+    left: 15px;
+    z-index: 30;
+}
+
+#settingsPanel {
+    position: fixed;
+    bottom: 70px;
+    left: 12px;
+    width: 240px;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(12px);
+    border-radius: 15px;
+    padding: 12px;
+    display: none;
+    z-index: 30;
+}
+
+#settingsPanel input {
+    width: 100%;
+    margin: 5px 0;
+    padding: 6px;
+    border-radius: 8px;
+    border: none;
+}
+
+.hidden { display: none !important; }
+
+.sticker {
+    position: absolute;
+    width: 55px;
+    animation: floatUp 6s linear infinite;
+    z-index: 0;
+}
+</style>
+</head>
+
+<body>
+
+<script>
+function createHeart(){
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "💖";
+    h.style.left = Math.random()*100 + "vw";
+    h.style.fontSize = (14 + Math.random()*30) + "px";
+    h.style.animationDuration = (2.5 + Math.random()*4) + "s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(), 9000);
+}
+setInterval(createHeart, 170);
+</script>
+
+<button id="settingsBtn" onclick="toggleSettings()">⚙️</button>
+
+<div id="settingsPanel">
+    <h4>Settings 💖</h4>
+
+    <button onclick="toggleUI('imgInput')">Toggle Image Upload</button>
+    <button onclick="toggleUI('messageBox')">Toggle Message Box</button>
+    <button onclick="toggleUI('futureBox')">Toggle Future Box</button>
+
+    <hr>
+
+    <input type="file" id="imgInput" accept="image/*">
+
+    <button onclick="saveAll()">💾 Save</button>
+    <button onclick="deleteCurrentImage()">🗑️ Delete Image</button>
+</div>
+
+<div class="fab">
+    <button onclick="go('msg')">💌</button>
+    <button onclick="go('gallery')">📸</button>
+    <button onclick="go('future')">💞</button>
+</div>
+
+<div class="page active" id="home">
+    <div class="center">
+        <h1>💖 Happy 3rd Monthsary Babii 💖</h1>
+        <button onclick="go('msg')">Enter 💌</button>
+    </div>
+</div>
+
+<div class="page" id="msg">
+    <div class="card">
+        <h2>💌 Message</h2>
+        <div contenteditable="true" class="box messageBox">
+            Write your love here...
+        </div>
+    </div>
+</div>
+
+<div class="page" id="gallery">
+    <div class="card">
+        <h2>📸 Memories</h2>
+
+        <div class="viewer">
+            <img id="img">
+            <p>Click next →</p>
+            <button onclick="next()">Next ➜</button>
+        </div>
+    </div>
+</div>
+
+<div class="page" id="future">
+    <div class="card">
+        <h2>💞 More Years With You</h2>
+        <div contenteditable="true" class="box futureBox">
+            I want more years with you, more memories, and forever love...
+        </div>
+    </div>
+</div>
+
+<script>
+
+function go(id){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+function toggleSettings(){
+    const p = document.getElementById("settingsPanel");
+    p.style.display = (p.style.display === "block") ? "none" : "block";
+}
+
+function toggleUI(className){
+    document.querySelectorAll("."+className).forEach(el=>{
+        el.classList.toggle("hidden");
+    });
+}
+
+/* IMAGE SYSTEM */
+let imgs = [];
+let i = 0;
+
+const img = document.getElementById("img");
+
+/* FIXED UPLOAD */
+document.getElementById("imgInput").addEventListener("change", function(){
+    const file = this.files[0];
+    if(!file) return;
+
+    const reader = new FileReader();
+
+    reader.onload = function(e){
+        imgs.push(e.target.result);
+        i = imgs.length - 1;
+        show();
+    };
+
+    reader.readAsDataURL(file);
+});
+
+/* ✨ ANIMATED SHOW */
+function show(){
+    if(imgs.length && i >= 0){
+        img.classList.remove("fade-zoom");
+
+        void img.offsetWidth; // restart animation
+
+        img.src = imgs[i];
+
+        img.classList.add("fade-zoom");
+    } else {
+        img.src = "";
+    }
+}
+
+function next(){
+    if(!imgs.length) return;
+    i = (i + 1) % imgs.length;
+    show();
+}
+
+function deleteCurrentImage(){
+    if(!imgs.length){
+        alert("No images to delete 💔");
+        return;
+    }
+
+    imgs.splice(i, 1);
+
+    if(i >= imgs.length){
+        i = imgs.length - 1;
+    }
+
+    show();
+    alert("Image deleted 🗑️");
+}
+
+/* TEXT */
+function addText(){
+    const text = document.getElementById("textInput").value;
+    if(!text) return;
+
+    const t = document.createElement("div");
+    t.innerText = text;
+    t.style.position = "absolute";
+    t.style.left = Math.random()*80 + "vw";
+    t.style.top = Math.random()*80 + "vh";
+    t.style.color = "#ffd1dc";
+    t.style.fontSize = "20px";
+    document.body.appendChild(t);
+}
+
+/* SAVE */
+function saveAll(){
+    const data = {
+        message: document.querySelector(".messageBox").innerHTML,
+        future: document.querySelector(".futureBox").innerHTML,
+        images: imgs
+    };
+
+    localStorage.setItem("monthsaryData", JSON.stringify(data));
+    alert("Saved 💖");
+}
+
+/* LOAD */
+window.addEventListener("load", () => {
+    const saved = localStorage.getItem("monthsaryData");
+    if(!saved) return;
+
+    const data = JSON.parse(saved);
+
+    document.querySelector(".messageBox").innerHTML = data.message || "";
+    document.querySelector(".futureBox").innerHTML = data.future || "";
+
+    imgs = data.images || [];
+    i = 0;
+    show();
+});
+
+</script>
+
+</body>
+</html>
